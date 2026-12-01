@@ -793,6 +793,47 @@ html, body {
 .plan-grid  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; width: 100%; }
 .canal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; width: 100%; }
 
+/* ── NOTA (la pieza de la 09 y la 10) ── */
+.nota-pac {
+  max-width: 620px;
+  margin: 30px 0 18px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(200,167,117,0.45);
+}
+.nota-pac-tit {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── ESCRITORIO: el texto chico crece con la pantalla ──────────────────────
+   Todo lo de aquí entra SOLO a partir de 1024 px: por debajo no cambia un
+   píxel, que es como se pidió. El suelo de cada clamp es el tamaño de hoy.
+   ⚠️ Los tamaños escritos EN LÍNEA no los alcanza una media query, así que
+   se les gana por especificidad con el selector de atributo. Lo correcto a
+   futuro es pasarlos a clase; son 55 sitios y no se tocan de paso.          */
+@media (min-width: 1024px) {
+  .mono             { font-size: clamp(10px,   .80vw, 14px); }
+  .kicker           { font-size: clamp(10px,   .80vw, 14px); }
+  .side-label       { font-size: clamp(8px,    .60vw, 11px); }
+  .s4-footnote      { font-size: clamp(11px,   .95vw, 16px); }
+  .s4-table th      { font-size: clamp(9px,    .78vw, 13px); }
+  .s4-table td.pvps { font-size: clamp(15px,  1.10vw, 19px); }
+  .nota-pac-tit     { font-size: clamp(8.5px,  .72vw, 12px); }
+
+  [style*="font-size:8.5px"]  { font-size: clamp(8.5px,  .92vw, 15px)   !important; }
+  [style*="font-size:9px"]    { font-size: clamp(9px,    .78vw, 13px)   !important; }
+  [style*="font-size:10px"]   { font-size: clamp(10px,   .80vw, 14px)   !important; }
+  [style*="font-size:11px"]   { font-size: clamp(11px,   .88vw, 15px)   !important; }
+  [style*="font-size:11.5px"] { font-size: clamp(11.5px, .90vw, 15.5px) !important; }
+  [style*="font-size:12.5px"] { font-size: clamp(12.5px, .95vw, 17px)   !important; }
+  [style*="font-size:15px"]   { font-size: clamp(15px,  1.10vw, 19px)   !important; }
+}
+
 @media (max-width: 768px) {
 
     /* ── Rejillas en una columna: en el telefono no caben tres ni cuatro ── */
@@ -1849,7 +1890,10 @@ html, body {
       </div>
     </div>
 
-    <p class="s4-footnote">* Hitos, porcentajes, presupuestos de pauta y metas de alcance son cifras de referencia para esta conversación. Se cierran con el análisis de volumen y la negociación.</p>
+    <div class="nota-pac">
+      <span class="nota-pac-tit">Nota</span>
+      <p class="body on-dark" style="margin:0;">La compra acumulada se mide <em>por bimestre</em>. Los hitos, los porcentajes y los presupuestos de pauta son cifras de referencia para esta conversación: las condiciones definitivas se ajustan <em>de mutuo acuerdo</em> entre las partes.</p>
+    </div>
 
     <div class="foot-row" style="border-top:1px solid rgba(244,238,228,0.1);padding-top:16px;margin-top:22px;">
       <span style="font-family:var(--f-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(244,238,228,0.32);">Medios digitales · Marketing relacional · Descuentos</span>
@@ -1892,8 +1936,8 @@ html, body {
       </div>
     </div>
 
-    <div style="max-width:620px;margin-top:30px;margin-bottom:18px;padding-left:18px;border-left:2px solid rgba(200,167,117,0.45);">
-      <span style="font-family:var(--f-mono);font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;">Nota</span>
+    <div class="nota-pac">
+      <span class="nota-pac-tit">Nota</span>
       <p class="body" style="color:var(--muted);margin:0;">El beneficio es de los dos: quien entra a la tienda por una de estas campañas <em>no compra solo Pürly</em> —pasa por las demás categorías del establecimiento—. Por eso la inversión se comparte.</p>
     </div>
 
